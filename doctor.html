@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الطبيب — السجل الطبي الموحد</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --navy: #0f172a;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    .doc-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #0f172a 0%, #0f766e 100%);
+    }
+
+    .doc-login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+    }
+
+    .doc-login-card h1 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .doc-login-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header.doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .doc-badge-area h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .doc-badge-area span {
+      font-size: 0.78rem;
+      color: #ccfbf1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn.full { width: 100%; }
+    .btn.accent { background: var(--accent); }
+    .btn.light { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn.sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+    .btn.outline { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #99f6e4; }
+
+    .patient-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .alert-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: var(--success-bg); color: var(--success); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.info { background: #e0f2fe; color: #0369a1; }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .stock-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .stock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.86rem;
+    }
+
+    .stock-row:last-child { border-bottom: none; }
+
+    .timeline-item {
+      border-right: 3px solid var(--accent);
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 10px;
+    }
+
+    .med-list {
+      list-style: none;
+      margin: 8px 0 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    .med-list li {
+      padding: 4px 0;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      z-index: 999;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="docLoginScreen" class="doc-login" style="display: flex;">
+    <div class="doc-login-card">
+      <h1>بوابة الطبيب</h1>
+      <p>إدارة الكشف، التاريخ المرضي، كتابة الروشتات ومتابعة مخزون الصيدليات المرتبطة بملف المريض</p>
+
+      <div class="field">
+        <label for="docNameInput">اسم الطبيب</label>
+        <input id="docNameInput" type="text" value="د. خالد منصور" />
+      </div>
+
+      <div class="field">
+        <label for="docClinicSelect">الجهة / العيادة الحالية</label>
+        <select id="docClinicSelect">
+          <option value="عيادة القلب التخصصية">عيادة القلب التخصصية</option>
+          <option value="مستشفى الحياة — قسم القلب والباطنة">مستشفى الحياة — قسم القلب والباطنة</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="docStartPatientSelect">اختيار مريض للبدء (حسب الرقم)</label>
+        <select id="docStartPatientSelect">
+          <option value="01001234567">أحمد علي — 01001234567 (MED-2026-1001)</option>
+          <option value="01122334455">سارة محمود — 01122334455 (MED-2026-1002)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn full" onclick="loginDoctor()">دخول إلى بوابة الطبيب</button>
+    </div>
+  </section>
+
+  <div id="docApp" style="display: none;">
+    <header class="doc-header">
+      <div class="header-inner">
+        <div class="doc-badge-area">
+          <h2 id="docHeaderTitle">د. خالد منصور</h2>
+          <span id="docHeaderSub">عيادة القلب التخصصية</span>
+        </div>
+        <div class="header-actions">
+          <a class="btn sm light" href="index.html">الرئيسية</a>
+          <button type="button" class="btn sm light" onclick="logoutDoctor()">تغيير بيانات الطبيب</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="card">
+        <div class="section-title"><span>البحث عن ملف مريض برقم الهاتف أو الكود الطبي</span></div>
+        <div class="grid-3">
+          <div class="field" style="margin-bottom:0;">
+            <label for="searchPhoneInput">رقم هاتف المريض أو الكود</label>
+            <input id="searchPhoneInput" type="text" value="01001234567" placeholder="مثال: 01001234567 أو MED-2026-1001" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="knownPatientsSelect">أو اختر من المرضى المسجلين</label>
+            <select id="knownPatientsSelect" onchange="document.getElementById('searchPhoneInput').value = this.value; loadPatientByInput();">
+              <option value="01001234567">01001234567 — أحمد علي</option>
+              <option value="01122334455">01122334455 — سارة محمود</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn full" onclick="loadPatientByInput()">فتح ملف المريض</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="patientBanner" class="patient-banner"></div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-dtab="rx" onclick="switchDocTab('rx')">كتابة روشتة ومخزون الصيدليات</button>
+        <button type="button" class="tab-btn" data-dtab="history" onclick="switchDocTab('history')">التاريخ المرضي والتحاليل</button>
+        <button type="button" class="tab-btn" data-dtab="labs" onclick="switchDocTab('labs')">طلب تحليل / فحص</button>
+        <button type="button" class="tab-btn" data-dtab="appt" onclick="switchDocTab('appt')">جدولة موعد متابعة</button>
+      </div>
+
+      <section id="dtab-rx" class="doc-tab-view" style="display: block;">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>إصدار روشتة إلكترونية مرتبطة بالملف</span></div>
+
+            <div class="field">
+              <label for="rxDiagnosisInput">التشخيص الطبي</label>
+              <input id="rxDiagnosisInput" type="text" placeholder="مثال: ارتفاع ضغط الدم / متابعة علاجية" />
+            </div>
+
+            <div class="field">
+              <label for="rxMedSelect">اختيار الدواء (مع حالة المخزون)</label>
+              <select id="rxMedSelect" onchange="renderPharmacyStockForMed()">
+                <option value="كونكور 5 مجم (Bisoprolol)">كونكور 5 مجم (Bisoprolol)</option>
+                <option value="ليبيتور 20 مجم (Atorvastatin)">ليبيتور 20 مجم (Atorvastatin)</option>
+                <option value="فيدروب / فيتامين د3 5000">فيدروب / فيتامين د3 5000</option>
+                <option value="أموكسيسيلين 500 مجم (Amoxicillin)">أموكسيسيلين 500 مجم (Amoxicillin)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="rxDoseInput">الجرعة وطريقة الاستخدام</label>
+              <input id="rxDoseInput" type="text" value="قرص واحد صباحاً بعد الإفطار" />
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <button type="button" class="btn sm outline" onclick="addMedToDraft()">+ إضافة الدواء للروشتة</button>
+            </div>
+
+            <div class="card" style="background:#f8fafc;margin-bottom:12px;">
+              <strong style="font-size:0.86rem;">الأدوية المضافة للروشتة الحالية:</strong>
+              <ul id="draftMedsList" class="med-list"></ul>
+            </div>
+
+            <button type="button" class="btn full" onclick="submitPrescription()">اعتماد الروشتة وإرسالها لملف المريض</button>
+          </div>
+
+          <div class="card">
+            <div class="section-title"><span>توفر الدواء في الصيدليات المرتبطة</span></div>
+            <div id="pharmacyStockPanel"></div>
+          </div>
+        </div>
+
+        <div class="section-title"><span>الروشتات المسجلة على ملف هذا المريض</span></div>
+        <div id="docPatientRxList"></div>
+      </section>
+
+      <section id="dtab-history" class="doc-tab-view" style="display: none;">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>الخط الزمني للتاريخ المرضي</span></div>
+            <div id="docArchiveList"></div>
+          </div>
+          <div class="card">
+            <div class="section-title"><span>نتائج التحاليل والفحوصات بالملف</span></div>
+            <div id="docResultsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dtab-labs" class="doc-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title"><span>إرسال طلب تحليل أو فحص للمعمل</span></div>
+          <div class="field">
+            <label for="labTestSelect">نوع التحليل / الفحص</label>
+            <select id="labTestSelect">
+              <option value="صورة دم كاملة (CBC)">صورة دم كاملة (CBC)</option>
+              <option value="تحليل دهون كاملة (Lipid Panel)">تحليل دهون كاملة (Lipid Panel)</option>
+              <option value="وظائف الكلى والكرياتينين">وظائف الكلى والكرياتينين</option>
+              <option value="السكر التراكمي (HbA1c)">السكر التراكمي (HbA1c)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="labSummaryInput">ملاحظات أو نتيجة مبدئية</label>
+            <input id="labSummaryInput" type="text" placeholder="مثال: مطلوب للمتابعة الدورية قبل تعديل الجرعة" />
+          </div>
+          <button type="button" class="btn accent full" onclick="addLabRequest()">إضافة الطلب إلى ملف المريض</button>
+        </div>
+      </section>
+
+      <section id="dtab-appt" class="doc-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title"><span>تحديد موعد متابعة جديد للمريض</span></div>
+          <div class="field">
+            <label for="docApptDate">التاريخ والوقت</label>
+            <input id="docApptDate" type="datetime-local" value="2026-12-05T10:30" />
+          </div>
+          <div class="field">
+            <label for="docApptReason">سبب المتابعة</label>
+            <input id="docApptReason" type="text" placeholder="مثال: مراجعة التحاليل وضبط الجرعة" />
+          </div>
+          <button type="button" class="btn full" onclick="addDoctorAppointment()">حفظ الموعد في ملف المريض</button>
+        </div>
+
+        <div class="section-title"><span>مواعيد المريض</span></div>
+        <div id="docApptList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="ehr-store.js"></script>
+  <script>
+    var docInfo = { name: "د. خالد منصور", clinic: "عيادة القلب التخصصية" };
+    var currentPatientPhone = "01001234567";
+    var draftMeds = [];
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(function () { el.style.display = "none"; }, 2600);
+    }
+
+    function loginDoctor() {
+      docInfo.name = document.getElementById("docNameInput").value.trim() || "د. خالد منصور";
+      docInfo.clinic = document.getElementById("docClinicSelect").value;
+      currentPatientPhone = document.getElementById("docStartPatientSelect").value;
+
+      document.getElementById("docHeaderTitle").textContent = docInfo.name;
+      document.getElementById("docHeaderSub").textContent = docInfo.clinic;
+      document.getElementById("searchPhoneInput").value = currentPatientPhone;
+      document.getElementById("knownPatientsSelect").value = currentPatientPhone;
+
+      document.getElementById("docLoginScreen").style.display = "none";
+      document.getElementById("docApp").style.display = "block";
+      renderAllDoctorViews();
+    }
+
+    function logoutDoctor() {
+      document.getElementById("docApp").style.display = "none";
+      document.getElementById("docLoginScreen").style.display = "flex";
+    }
+
+    function findPhoneByQuery(db, query) {
+      var q = (query || "").trim();
+      if (!q) return null;
+      if (db.patients[q]) return q;
+      var keys = Object.keys(db.patients);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (db.patients[k].medicalId.toLowerCase() === q.toLowerCase()) {
+          return k;
+        }
+      }
+      return null;
+    }
+
+    function loadPatientByInput() {
+      var db = window.EHRStore.load();
+      var q = document.getElementById("searchPhoneInput").value.trim();
+      var matchedPhone = findPhoneByQuery(db, q);
+      if (!matchedPhone) {
+        showToast("لم يتم العثور على مريض بهذا الرقم أو الكود");
+        return;
+      }
+      currentPatientPhone = matchedPhone;
+      draftMeds = [];
+      document.getElementById("knownPatientsSelect").value = matchedPhone;
+      renderAllDoctorViews();
+      showToast("تم فتح ملف المريض: " + db.patients[matchedPhone].name);
+    }
+
+    function switchDocTab(tabId) {
+      var views = document.querySelectorAll(".doc-tab-view");
+      for (var i = 0; i < views.length; i++) {
+        views[i].style.display = "none";
+      }
+      var target = document.getElementById("dtab-" + tabId);
+      if (target) target.style.display = "block";
+
+      var btns = document.querySelectorAll(".tab-btn");
+      for (var j = 0; j < btns.length; j++) {
+        if (btns[j].getAttribute("data-dtab") === tabId) {
+          btns[j].classList.add("active");
+        } else {
+          btns[j].classList.remove("active");
+        }
+      }
+    }
+
+    function renderPharmacyStockForMed() {
+      var db = window.EHRStore.load();
+      var medName = document.getElementById("rxMedSelect").value;
+      var p = db.patients[currentPatientPhone];
+      var branches = Object.keys(db.branchInventories || {});
+      var allergyWarning = "";
+
+      if (p && p.allergies && p.allergies !== "لا يوجد" && medName.indexOf("أموكسيسيلين") !== -1) {
+        allergyWarning = "<div class='card' style='background:#fef2f2;border-color:#fecaca;color:#991b1b;margin-bottom:10px;'>" +
+          "<strong>تنبيه حساسية دوائية:</strong> المريض مسجل لديه (" + p.allergies + "). راجع البديل الآمن قبل الإضافة." +
+        "</div>";
+      }
+
+      var listHtml = branches.map(function (branch) {
+        var item = (db.branchInventories[branch] && db.branchInventories[branch][medName]) || { qty: 0 };
+        var qty = item.qty || 0;
+        var status = qty > 5 ? "متوفر" : (qty > 0 ? "كمية محدودة" : "غير متوفر");
+        var cls = status === "متوفر" ? "ok" : (status === "كمية محدودة" ? "warn" : "danger");
+        return "<div class='stock-row'>" +
+          "<div><strong>" + branch + "</strong><div class='item-meta'>الرصيد المتاح: " + qty + " عبوة</div></div>" +
+          "<span class='badge " + cls + "'>" + status + "</span>" +
+        "</div>";
+      }).join("");
+
+      document.getElementById("pharmacyStockPanel").innerHTML =
+        allergyWarning +
+        "<div class='stock-box'>" +
+          "<div style='font-size:0.86rem;font-weight:700;margin-bottom:6px;color:var(--primary-dark);'>الدواء المحدد: " + medName + "</div>" +
+          listHtml +
+        "</div>";
+    }
+
+    function addMedToDraft() {
+      var medName = document.getElementById("rxMedSelect").value;
+      var dose = document.getElementById("rxDoseInput").value.trim() || "حسب إرشادات الطبيب";
+      draftMeds.push({ name: medName, dose: dose, dispensed: false });
+      renderDraftMeds();
+    }
+
+    function renderDraftMeds() {
+      var el = document.getElementById("draftMedsList");
+      if (!draftMeds.length) {
+        el.innerHTML = "<li style='color:var(--muted);'>لم تتم إضافة أدوية بعد</li>";
+        return;
+      }
+      el.innerHTML = draftMeds.map(function (m, idx) {
+        return "<li><span>" + (idx + 1) + "- " + m.name + "</span><span style='color:var(--muted);'>" + m.dose + "</span></li>";
+      }).join("");
+    }
+
+    function submitPrescription() {
+      var db = window.EHRStore.load();
+      var p = window.EHRStore.getOrCreatePatient(db, currentPatientPhone);
+      if (!p) return;
+
+      var diag = document.getElementById("rxDiagnosisInput").value.trim() || "متابعة طبية";
+      if (!draftMeds.length) {
+        addMedToDraft();
+      }
+
+      var rxId = "RX-" + Math.floor(1000 + Math.random() * 9000);
+      var today = window.EHRStore.today();
+
+      p.prescriptions.unshift({
+        id: rxId,
+        doctor: docInfo.name,
+        clinic: docInfo.clinic,
+        date: today,
+        diagnosis: diag,
+        status: "بانتظار الصرف",
+        meds: draftMeds.slice()
+      });
+
+      p.archive.unshift({
+        date: today,
+        type: "روشتة",
+        title: "إصدار روشتة " + rxId + " بواسطة " + docInfo.name,
+        note: "التشخيص: " + diag + " (" + draftMeds.length + " أدوية)"
+      });
+
+      window.EHRStore.save(db, true);
+      draftMeds = [];
+      document.getElementById("rxDiagnosisInput").value = "";
+      renderAllDoctorViews();
+      showToast("تم اعتماد الروشتة " + rxId + " وحفظها في السجل المشترك");
+    }
+
+    function addLabRequest() {
+      var db = window.EHRStore.load();
+      var p = window.EHRStore.getOrCreatePatient(db, currentPatientPhone);
+      if (!p) return;
+
+      var testName = document.getElementById("labTestSelect").value;
+      var note = document.getElementById("labSummaryInput").value.trim() || "مطلوب استكمال الفحص بالمعمل";
+      var reqId = "REQ-" + Math.floor(100 + Math.random() * 900);
+      var today = window.EHRStore.today();
+
+      p.pendingLabRequests.unshift({
+        id: reqId,
+        testName: testName,
+        requestedBy: docInfo.name + " — " + docInfo.clinic,
+        date: today,
+        status: "بانتظار النتيجة",
+        notes: note
+      });
+
+      p.archive.unshift({
+        date: today,
+        type: "طلب فحص",
+        title: "طلب " + testName + " (" + reqId + ")",
+        note: note
+      });
+
+      window.EHRStore.save(db, true);
+      document.getElementById("labSummaryInput").value = "";
+      renderAllDoctorViews();
+      showToast("تم إرسال طلب التحليل (" + reqId + ") إلى بوابة المعمل");
+    }
+
+    function addDoctorAppointment() {
+      var db = window.EHRStore.load();
+      var p = window.EHRStore.getOrCreatePatient(db, currentPatientPhone);
+      if (!p) return;
+
+      var dt = document.getElementById("docApptDate").value.replace("T", " ") || "2026-12-05 10:30";
+      var reason = document.getElementById("docApptReason").value.trim() || "متابعة دورية";
+      var aptId = "APT-" + Math.floor(100 + Math.random() * 900);
+      var today = window.EHRStore.today();
+
+      p.appointments.unshift({
+        id: aptId,
+        facility: docInfo.clinic + " — " + docInfo.name,
+        date: dt,
+        reason: reason,
+        status: "مؤكد"
+      });
+
+      p.archive.unshift({
+        date: today,
+        type: "موعد متابعة",
+        title: "تحديد موعد متابعة (" + aptId + ")",
+        note: "الموعد: " + dt + " — " + reason
+      });
+
+      window.EHRStore.save(db, true);
+      document.getElementById("docApptReason").value = "";
+      renderAllDoctorViews();
+      showToast("تمت جدولة موعد المتابعة في ملف المريض");
+    }
+
+    function renderAllDoctorViews() {
+      var db = window.EHRStore.load();
+      var p = db.patients[currentPatientPhone];
+      if (!p) return;
+
+      var allergyBadge = p.allergies && p.allergies !== "لا يوجد"
+        ? "<span class='badge danger'>حساسية: " + p.allergies + "</span>"
+        : "<span class='badge ok'>لا توجد حساسيات مسجلة</span>";
+
+      document.getElementById("patientBanner").innerHTML =
+        "<div class='item-header'>" +
+          "<div>" +
+            "<h3 style='font-size:1.12rem;'>" + p.name + " <span class='badge info'>" + p.medicalId + "</span></h3>" +
+            "<div class='item-meta'>رقم الهاتف المرتبط: <strong>" + currentPatientPhone + "</strong> • العمر: " + p.age + " سنة</div>" +
+          "</div>" +
+          "<span class='badge ok'>الملف نشط</span>" +
+        "</div>" +
+        "<div class='alert-strip'>" +
+          "<span class='badge info'>فصيلة الدم: " + p.bloodType + "</span>" +
+          allergyBadge +
+          "<span class='badge warn'>حالة مزمنة: " + (p.chronic || "لا يوجد") + "</span>" +
+        "</div>";
+
+      renderPharmacyStockForMed();
+      renderDraftMeds();
+
+      document.getElementById("docPatientRxList").innerHTML = p.prescriptions.length
+        ? p.prescriptions.map(function (rx) {
+            var stCls = rx.status === "تم الصرف" ? "ok" : (rx.status === "صرف جزئي" ? "info" : "warn");
+            var meds = rx.meds.map(function (m) {
+              return "<li><span>" + m.name + " " + (m.dispensed ? "<span class='badge ok'>مُصروف</span>" : "") + "</span><span style='color:var(--muted);'>" + m.dose + "</span></li>";
+            }).join("");
+            return "<div class='card'>" +
+              "<div class='item-header'>" +
+                "<div><strong>" + rx.id + " — " + rx.diagnosis + "</strong><div class='item-meta'>" + rx.doctor + " • " + rx.clinic + " • " + rx.date + "</div></div>" +
+                "<span class='badge " + stCls + "'>" + rx.status + "</span>" +
+              "</div>" +
+              "<ul class='med-list'>" + meds + "</ul>" +
+            "</div>";
+          }).join("")
+        : "<div class='card'><span class='item-meta'>لا توجد روشتات مسجلة لهذا المريض</span></div>";
+
+      document.getElementById("docArchiveList").innerHTML = p.archive.map(function (item) {
+        return "<div class='timeline-item'>" +
+          "<div class='item-meta'>" + item.date + " • <span class='badge info'>" + item.type + "</span></div>" +
+          "<div style='font-weight:700;margin:2px 0;'>" + item.title + "</div>" +
+          "<div style='font-size:0.86rem;color:#475569;'>" + item.note + "</div>" +
+        "</div>";
+      }).join("");
+
+      document.getElementById("docResultsList").innerHTML = p.results.length
+        ? p.results.map(function (r) {
+            return "<div class='card' style='margin-bottom:10px;'>" +
+              "<strong>" + r.testName + "</strong> <span class='badge info'>" + r.id + "</span>" +
+              "<div class='item-meta'>" + r.lab + " • " + r.date + "</div>" +
+              "<p style='font-size:0.86rem;margin-top:6px;'>" + r.summary + "</p>" +
+            "</div>";
+          }).join("")
+        : "<span class='item-meta'>لا توجد نتائج تحاليل مسجلة</span>";
+
+      document.getElementById("docApptList").innerHTML = p.appointments.length
+        ? p.appointments.map(function (a) {
+            return "<div class='card'>" +
+              "<div class='item-header'>" +
+                "<div><strong>" + a.facility + "</strong><div class='item-meta'>" + a.date + " • " + a.reason + "</div></div>" +
+                "<span class='badge ok'>" + a.status + "</span>" +
+              "</div>" +
+            "</div>";
+          }).join("")
+        : "<div class='card'><span class='item-meta'>لا توجد مواعيد مسجلة</span></div>";
+    }
+
+    if (window.EHRStore) {
+      window.EHRStore.subscribe(function () {
+        if (document.getElementById("docApp").style.display === "block") {
+          renderAllDoctorViews();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم الأدمن — السجل الطبي الموحد</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --navy: #0f172a;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    .admin-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #0f172a 0%, #0f766e 100%);
+    }
+
+    .admin-login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+    }
+
+    .admin-login-card h1 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .admin-login-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header.admin-header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .stat-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn.full { width: 100%; }
+    .btn.warn { background: #d97706; }
+    .btn.danger { background: var(--danger); }
+    .btn.light { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn.sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: var(--success-bg); color: var(--success); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.info { background: #e0f2fe; color: #0369a1; }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.admin-table th, table.admin-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    table.admin-table th {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      z-index: 999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="adminLoginScreen" class="admin-login" style="display: flex;">
+    <div class="admin-login-card">
+      <h1>بوابة الأدمن</h1>
+      <p>إضافة وإدارة الدكاترة، المعامل، مراكز الأشعة، والمستشفيات في السجل الطبي الموحد</p>
+
+      <div class="field">
+        <label for="adminNameInput">اسم المسؤول</label>
+        <input id="adminNameInput" type="text" value="مدير النظام" />
+      </div>
+
+      <div class="field">
+        <label for="adminPassInput">كلمة مرور الأدمن</label>
+        <input id="adminPassInput" type="password" value="admin123" placeholder="أدخل كلمة المرور" />
+      </div>
+
+      <button type="button" class="btn full" onclick="loginAdmin()">دخول إلى لوحة الأدمن</button>
+    </div>
+  </section>
+
+  <div id="adminApp" style="display: none;">
+    <header class="admin-header">
+      <div class="header-inner">
+        <div>
+          <h2 id="adminHeaderTitle" style="font-size:1.05rem;">لوحة تحكم الأدمن</h2>
+          <span style="font-size:0.78rem;color:#ccfbf1;">إدارة الجهات الطبية المعتمدة</span>
+        </div>
+        <div class="header-actions">
+          <a class="btn sm light" href="index.html">الرئيسية</a>
+          <button type="button" class="btn sm light" onclick="logoutAdmin()">تسجيل خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="stats-grid">
+        <div class="stat-card"><strong id="cntDoctors">0</strong><span>الدكاترة</span></div>
+        <div class="stat-card"><strong id="cntLabs">0</strong><span>المعامل</span></div>
+        <div class="stat-card"><strong id="cntRadiology">0</strong><span>مراكز الأشعة</span></div>
+        <div class="stat-card"><strong id="cntHospitals">0</strong><span>المستشفيات</span></div>
+      </div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-atab="doctors" onclick="switchAdminTab('doctors')">الدكاترة</button>
+        <button type="button" class="tab-btn" data-atab="labs" onclick="switchAdminTab('labs')">المعامل</button>
+        <button type="button" class="tab-btn" data-atab="radiology" onclick="switchAdminTab('radiology')">الأشعة</button>
+        <button type="button" class="tab-btn" data-atab="hospitals" onclick="switchAdminTab('hospitals')">المستشفيات</button>
+      </div>
+
+      <section id="atab-doctors" class="admin-tab-view" style="display: block;">
+        <div class="card">
+          <div class="section-title">إضافة طبيب جديد</div>
+          <div class="grid-3">
+            <div class="field"><label>اسم الطبيب</label><input id="docNewName" type="text" placeholder="مثال: د. كريم محمود" /></div>
+            <div class="field"><label>التخصص</label><input id="docNewSpec" type="text" placeholder="مثال: عظام / أطفال / قلب" /></div>
+            <div class="field"><label>العيادة أو المستشفى</label><input id="docNewFacility" type="text" placeholder="مثال: عيادة العظام التخصصية" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>رقم الهاتف</label><input id="docNewPhone" type="tel" placeholder="010..." /></div>
+            <div class="field"><label>رقم الترخيص</label><input id="docNewLicense" type="text" placeholder="LIC-DOC-..." /></div>
+            <div style="display:flex;align-items:flex-end;margin-bottom:12px;">
+              <button type="button" class="btn full" onclick="createEntity('doctors')">+ إضافة الدكتور</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">قائمة الدكاترة المضافين</div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr><th>الكود</th><th>الاسم</th><th>التخصص</th><th>الجهة</th><th>الهاتف</th><th>الحالة</th><th>إجراءات</th></tr>
+              </thead>
+              <tbody id="tbody-doctors"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="atab-labs" class="admin-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title">إضافة معمل تحاليل جديد</div>
+          <div class="grid-3">
+            <div class="field"><label>اسم المعمل</label><input id="labNewName" type="text" placeholder="مثال: معمل الصفوة للتحاليل" /></div>
+            <div class="field"><label>الفرع / العنوان</label><input id="labNewBranch" type="text" placeholder="مثال: ميت غمر — شارع الجيش" /></div>
+            <div class="field"><label>رقم الهاتف</label><input id="labNewPhone" type="tel" placeholder="010..." /></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>رقم الترخيص</label><input id="labNewLicense" type="text" placeholder="LIC-LAB-..." /></div>
+            <div></div>
+            <div style="display:flex;align-items:flex-end;margin-bottom:12px;">
+              <button type="button" class="btn full" onclick="createEntity('labs')">+ إضافة المعمل</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">قائمة المعامل المضافة</div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr><th>الكود</th><th>اسم المعمل</th><th>الفرع / العنوان</th><th>الهاتف</th><th>الترخيص</th><th>الحالة</th><th>إجراءات</th></tr>
+              </thead>
+              <tbody id="tbody-labs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="atab-radiology" class="admin-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title">إضافة مركز أشعة جديد</div>
+          <div class="grid-3">
+            <div class="field"><label>اسم مركز الأشعة</label><input id="radNewName" type="text" placeholder="مثال: مركز الفجر للأشعة" /></div>
+            <div class="field"><label>الأجهزة / الفحوصات المتاحة</label><input id="radNewModalities" type="text" placeholder="X-Ray, CT, MRI, Echo" /></div>
+            <div class="field"><label>رقم الهاتف</label><input id="radNewPhone" type="tel" placeholder="010..." /></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>رقم الترخيص</label><input id="radNewLicense" type="text" placeholder="LIC-RAD-..." /></div>
+            <div></div>
+            <div style="display:flex;align-items:flex-end;margin-bottom:12px;">
+              <button type="button" class="btn full" onclick="createEntity('radiology')">+ إضافة مركز الأشعة</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">قائمة مراكز الأشعة المضافة</div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr><th>الكود</th><th>اسم المركز</th><th>الأجهزة المتاحة</th><th>الهاتف</th><th>الترخيص</th><th>الحالة</th><th>إجراءات</th></tr>
+              </thead>
+              <tbody id="tbody-radiology"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="atab-hospitals" class="admin-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title">إضافة مستشفى جديد</div>
+          <div class="grid-3">
+            <div class="field"><label>اسم المستشفى</label><input id="hosNewName" type="text" placeholder="مثال: مستشفى المنصورة التخصصي" /></div>
+            <div class="field"><label>الأقسام الرئيسية</label><input id="hosNewDepts" type="text" placeholder="الباطنة، الجراحة، الطوارئ" /></div>
+            <div class="field"><label>رقم الهاتف</label><input id="hosNewPhone" type="tel" placeholder="010..." /></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>رقم الترخيص</label><input id="hosNewLicense" type="text" placeholder="LIC-HOS-..." /></div>
+            <div></div>
+            <div style="display:flex;align-items:flex-end;margin-bottom:12px;">
+              <button type="button" class="btn full" onclick="createEntity('hospitals')">+ إضافة المستشفى</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">قائمة المستشفيات المضافة</div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr><th>الكود</th><th>اسم المستشفى</th><th>الأقسام الرئيسية</th><th>الهاتف</th><th>الترخيص</th><th>الحالة</th><th>إجراءات</th></tr>
+              </thead>
+              <tbody id="tbody-hospitals"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="ehr-store.js"></script>
+  <script>
+    var activeAdminTab = "doctors";
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(function () { el.style.display = "none"; }, 2500);
+    }
+
+    function loginAdmin() {
+      var name = document.getElementById("adminNameInput").value.trim() || "مدير النظام";
+      var pass = document.getElementById("adminPassInput").value;
+      if (!pass) {
+        showToast("أدخل كلمة مرور الأدمن");
+        return;
+      }
+      document.getElementById("adminHeaderTitle").textContent = "لوحة تحكم الأدمن — " + name;
+      document.getElementById("adminLoginScreen").style.display = "none";
+      document.getElementById("adminApp").style.display = "block";
+      renderAdmin();
+    }
+
+    function logoutAdmin() {
+      document.getElementById("adminApp").style.display = "none";
+      document.getElementById("adminLoginScreen").style.display = "flex";
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      var views = document.querySelectorAll(".admin-tab-view");
+      for (var i = 0; i < views.length; i++) views[i].style.display = "none";
+      var target = document.getElementById("atab-" + tab);
+      if (target) target.style.display = "block";
+
+      var btns = document.querySelectorAll(".tab-btn");
+      for (var j = 0; j < btns.length; j++) {
+        if (btns[j].getAttribute("data-atab") === tab) btns[j].classList.add("active");
+        else btns[j].classList.remove("active");
+      }
+    }
+
+    function createEntity(type) {
+      var payload = null;
+      if (type === "doctors") {
+        var dName = document.getElementById("docNewName").value.trim();
+        if (!dName) return showToast("أدخل اسم الطبيب");
+        payload = {
+          name: dName,
+          specialty: document.getElementById("docNewSpec").value.trim() || "طب عام",
+          facility: document.getElementById("docNewFacility").value.trim() || "عيادة خارجية",
+          phone: document.getElementById("docNewPhone").value.trim() || "-",
+          license: document.getElementById("docNewLicense").value.trim() || "-"
+        };
+        document.getElementById("docNewName").value = "";
+        document.getElementById("docNewSpec").value = "";
+        document.getElementById("docNewFacility").value = "";
+        document.getElementById("docNewPhone").value = "";
+        document.getElementById("docNewLicense").value = "";
+      } else if (type === "labs") {
+        var lName = document.getElementById("labNewName").value.trim();
+        if (!lName) return showToast("أدخل اسم المعمل");
+        payload = {
+          name: lName,
+          branch: document.getElementById("labNewBranch").value.trim() || "الفرع الرئيسي",
+          phone: document.getElementById("labNewPhone").value.trim() || "-",
+          license: document.getElementById("labNewLicense").value.trim() || "-"
+        };
+        document.getElementById("labNewName").value = "";
+        document.getElementById("labNewBranch").value = "";
+        document.getElementById("labNewPhone").value = "";
+        document.getElementById("labNewLicense").value = "";
+      } else if (type === "radiology") {
+        var rName = document.getElementById("radNewName").value.trim();
+        if (!rName) return showToast("أدخل اسم مركز الأشعة");
+        payload = {
+          name: rName,
+          modalities: document.getElementById("radNewModalities").value.trim() || "X-Ray, Ultrasound",
+          phone: document.getElementById("radNewPhone").value.trim() || "-",
+          license: document.getElementById("radNewLicense").value.trim() || "-"
+        };
+        document.getElementById("radNewName").value = "";
+        document.getElementById("radNewModalities").value = "";
+        document.getElementById("radNewPhone").value = "";
+        document.getElementById("radNewLicense").value = "";
+      } else if (type === "hospitals") {
+        var hName = document.getElementById("hosNewName").value.trim();
+        if (!hName) return showToast("أدخل اسم المستشفى");
+        payload = {
+          name: hName,
+          departments: document.getElementById("hosNewDepts").value.trim() || "الباطنة، الطوارئ",
+          phone: document.getElementById("hosNewPhone").value.trim() || "-",
+          license: document.getElementById("hosNewLicense").value.trim() || "-"
+        };
+        document.getElementById("hosNewName").value = "";
+        document.getElementById("hosNewDepts").value = "";
+        document.getElementById("hosNewPhone").value = "";
+        document.getElementById("hosNewLicense").value = "";
+      }
+
+      var added = window.EHRStore.addAdminEntity(type, payload);
+      if (added) {
+        renderAdmin();
+        showToast("تمت الإضافة بنجاح (" + added.id + ")");
+      }
+    }
+
+    function toggleStatus(type, id) {
+      window.EHRStore.toggleAdminEntity(type, id);
+      renderAdmin();
+      showToast("تم تحديث حالة التفعيل");
+    }
+
+    function removeEntity(type, id) {
+      window.EHRStore.deleteAdminEntity(type, id);
+      renderAdmin();
+      showToast("تم حذف السجل");
+    }
+
+    function renderAdmin() {
+      var db = window.EHRStore.load();
+      var ent = db.adminEntities || { doctors: [], labs: [], radiology: [], hospitals: [] };
+
+      document.getElementById("cntDoctors").textContent = ent.doctors.length;
+      document.getElementById("cntLabs").textContent = ent.labs.length;
+      document.getElementById("cntRadiology").textContent = ent.radiology.length;
+      document.getElementById("cntHospitals").textContent = ent.hospitals.length;
+
+      function statusBadge(active) {
+        return active !== false
+          ? "<span class='badge ok'>مُفعّل</span>"
+          : "<span class='badge danger'>موقوف</span>";
+      }
+
+      function actionsHtml(type, id) {
+        return "<button type='button' class='btn sm warn' onclick=\"toggleStatus('" + type + "','" + id + "')\">تبديل الحالة</button> " +
+               "<button type='button' class='btn sm danger' onclick=\"removeEntity('" + type + "','" + id + "')\">حذف</button>";
+      }
+
+      document.getElementById("tbody-doctors").innerHTML = ent.doctors.length
+        ? ent.doctors.map(function (d) {
+            return "<tr><td><span class='badge info'>" + d.id + "</span></td><td><strong>" + d.name + "</strong></td><td>" + d.specialty + "</td><td>" + d.facility + "</td><td>" + d.phone + "</td><td>" + statusBadge(d.active) + "</td><td>" + actionsHtml("doctors", d.id) + "</td></tr>";
+          }).join("")
+        : "<tr><td colspan='7' style='text-align:center;color:var(--muted);'>لا يوجد أطباء مضافون بعد</td></tr>";
+
+      document.getElementById("tbody-labs").innerHTML = ent.labs.length
+        ? ent.labs.map(function (l) {
+            return "<tr><td><span class='badge info'>" + l.id + "</span></td><td><strong>" + l.name + "</strong></td><td>" + l.branch + "</td><td>" + l.phone + "</td><td>" + l.license + "</td><td>" + statusBadge(l.active) + "</td><td>" + actionsHtml("labs", l.id) + "</td></tr>";
+          }).join("")
+        : "<tr><td colspan='7' style='text-align:center;color:var(--muted);'>لا توجد معامل مضافة بعد</td></tr>";
+
+      document.getElementById("tbody-radiology").innerHTML = ent.radiology.length
+        ? ent.radiology.map(function (r) {
+            return "<tr><td><span class='badge info'>" + r.id + "</span></td><td><strong>" + r.name + "</strong></td><td>" + r.modalities + "</td><td>" + r.phone + "</td><td>" + r.license + "</td><td>" + statusBadge(r.active) + "</td><td>" + actionsHtml("radiology", r.id) + "</td></tr>";
+          }).join("")
+        : "<tr><td colspan='7' style='text-align:center;color:var(--muted);'>لا توجد مراكز أشعة مضافة بعد</td></tr>";
+
+      document.getElementById("tbody-hospitals").innerHTML = ent.hospitals.length
+        ? ent.hospitals.map(function (h) {
+            return "<tr><td><span class='badge info'>" + h.id + "</span></td><td><strong>" + h.name + "</strong></td><td>" + h.departments + "</td><td>" + h.phone + "</td><td>" + h.license + "</td><td>" + statusBadge(h.active) + "</td><td>" + actionsHtml("hospitals", h.id) + "</td></tr>";
+          }).join("")
+        : "<tr><td colspan='7' style='text-align:center;color:var(--muted);'>لا توجد مستشفيات مضافة بعد</td></tr>";
+    }
+
+    if (window.EHRStore) {
+      window.EHRStore.subscribe(function () {
+        if (document.getElementById("adminApp").style.display === "block") renderAdmin();
+      });
+    }
+  </script>
+</body>
+</html>

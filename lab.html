@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة معمل التحاليل — السجل الطبي الموحد</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --navy: #0f172a;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    .lab-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #0f172a 0%, #0f766e 100%);
+    }
+
+    .lab-login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+    }
+
+    .lab-login-card h1 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .lab-login-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header.lab-header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lab-title h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .lab-title span {
+      font-size: 0.78rem;
+      color: #ccfbf1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn.full { width: 100%; }
+    .btn.accent { background: var(--accent); }
+    .btn.light { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn.sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+    .patient-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: var(--success-bg); color: var(--success); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.info { background: #e0f2fe; color: #0369a1; }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .result-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      z-index: 999;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="labLoginScreen" class="lab-login" style="display: flex;">
+    <div class="lab-login-card">
+      <h1>بوابة معمل التحاليل</h1>
+      <p>استقبال طلبات التحاليل من الأطباء والمرضى، إدخال النتائج، وإرسال التقارير للسجل الموحد</p>
+
+      <div class="field">
+        <label for="labBranchSelect">اختر المعمل / الفرع</label>
+        <select id="labBranchSelect">
+          <option value="معمل الدقة للتحاليل الطبية">معمل الدقة للتحاليل الطبية</option>
+          <option value="مختبر الحياة المرجعي">مختبر الحياة المرجعي</option>
+          <option value="معمل النور للأشعة والتحاليل">معمل النور للأشعة والتحاليل</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="specialistNameInput">اسم أخصائي المختبر</label>
+        <input id="specialistNameInput" type="text" value="د. مروة السعيد" />
+      </div>
+
+      <div class="field">
+        <label for="labStartPatientSelect">اختيار مريض للبدء (حسب الرقم)</label>
+        <select id="labStartPatientSelect">
+          <option value="01001234567">أحمد علي — 01001234567 (MED-2026-1001)</option>
+          <option value="01122334455">سارة محمود — 01122334455 (MED-2026-1002)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn full" onclick="loginLab()">دخول إلى بوابة المعمل</button>
+    </div>
+  </section>
+
+  <div id="labApp" style="display: none;">
+    <header class="lab-header">
+      <div class="header-inner">
+        <div class="lab-title">
+          <h2 id="labHeaderBranch">معمل الدقة للتحاليل الطبية</h2>
+          <span id="labHeaderStaff">أخصائي المختبر: د. مروة السعيد</span>
+        </div>
+        <div class="header-actions">
+          <a class="btn sm light" href="index.html">الرئيسية</a>
+          <button type="button" class="btn sm light" onclick="logoutLab()">تغيير المعمل</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="card">
+        <div class="section-title"><span>استدعاء ملف المريض برقم الهاتف أو الكود الطبي</span></div>
+        <div class="grid-3">
+          <div class="field" style="margin-bottom:0;">
+            <label for="labSearchInput">رقم هاتف المريض أو الكود الطبي أو رقم الطلب</label>
+            <input id="labSearchInput" type="text" value="01001234567" placeholder="مثال: 01001234567 أو MED-2026-1001" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="labKnownSelect">أو اختر من المرضى المسجلين</label>
+            <select id="labKnownSelect" onchange="document.getElementById('labSearchInput').value = this.value; searchLabPatient();">
+              <option value="01001234567">01001234567 — أحمد علي</option>
+              <option value="01122334455">01122334455 — سارة محمود</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn full" onclick="searchLabPatient()">فتح ملف التحاليل</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="labPatientBanner" class="patient-banner"></div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-ltab="requests" onclick="switchLabTab('requests')">الطلبات الواردة وإدخال النتائج</button>
+        <button type="button" class="tab-btn" data-ltab="newtest" onclick="switchLabTab('newtest')">تسجيل تحليل / فحص جديد</button>
+        <button type="button" class="tab-btn" data-ltab="archive" onclick="switchLabTab('archive')">أرشيف النتائج المرفوعة</button>
+      </div>
+
+      <section id="ltab-requests" class="lab-tab-view" style="display: block;">
+        <div class="section-title"><span>التحاليل المطلوبة من الطبيب أو المريض</span></div>
+        <div id="pendingLabRequestsList"></div>
+      </section>
+
+      <section id="ltab-newtest" class="lab-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title"><span>إضافة تحليل جديد ورفع النتيجة مباشرة إلى ملف المريض</span></div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="newLabTestSelect">اسم التحليل / الفحص</label>
+              <select id="newLabTestSelect">
+                <option value="صورة دم كاملة (CBC)">صورة دم كاملة (CBC)</option>
+                <option value="تحليل دهون كاملة (Lipid Panel)">تحليل دهون كاملة (Lipid Panel)</option>
+                <option value="وظائف الكلى والكرياتينين">وظائف الكلى والكرياتينين</option>
+                <option value="وظائف الكبد (ALT / AST)">وظائف الكبد (ALT / AST)</option>
+                <option value="السكر التراكمي (HbA1c)">السكر التراكمي (HbA1c)</option>
+                <option value="تحليل فيتامين د (Vitamin D)">تحليل فيتامين د (Vitamin D)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newLabFlagSelect">تقييم النتيجة السريري</label>
+              <select id="newLabFlagSelect">
+                <option value="طبيعية">طبيعية (Normal)</option>
+                <option value="مرتفعة — تحتاج متابعة">مرتفعة — تحتاج متابعة (High)</option>
+                <option value="منخفضة — تحتاج متابعة">منخفضة — تحتاج متابعة (Low)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="newLabRefDoctorInput">الطبيب / الجهة المحوّلة</label>
+            <input id="newLabRefDoctorInput" type="text" value="طلب مباشر من المريض / عيادة الباطنة" />
+          </div>
+
+          <div class="field">
+            <label for="newLabValuesInput">تفاصيل وقيم النتيجة</label>
+            <textarea id="newLabValuesInput" rows="3" placeholder="اكتب القيم المقاسة والمدى الطبيعي وملاحظات أخصائي المختبر..."></textarea>
+          </div>
+
+          <button type="button" class="btn full" onclick="createDirectLabResult()">اعتماد النتيجة وإرسالها لملف المريض والطبيب</button>
+        </div>
+      </section>
+
+      <section id="ltab-archive" class="lab-tab-view" style="display: none;">
+        <div class="section-title"><span>النتائج المعتمدة والمرفوعة على ملف المريض</span></div>
+        <div id="completedLabResultsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="ehr-store.js"></script>
+  <script>
+    var currentLabBranch = "معمل الدقة للتحاليل الطبية";
+    var currentSpecialist = "د. مروة السعيد";
+    var activeLabPhone = "01001234567";
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(function () { el.style.display = "none"; }, 2700);
+    }
+
+    function loginLab() {
+      currentLabBranch = document.getElementById("labBranchSelect").value;
+      currentSpecialist = document.getElementById("specialistNameInput").value.trim() || "د. مروة السعيد";
+      activeLabPhone = document.getElementById("labStartPatientSelect").value;
+
+      document.getElementById("labHeaderBranch").textContent = currentLabBranch;
+      document.getElementById("labHeaderStaff").textContent = "أخصائي المختبر: " + currentSpecialist;
+      document.getElementById("labSearchInput").value = activeLabPhone;
+      document.getElementById("labKnownSelect").value = activeLabPhone;
+
+      document.getElementById("labLoginScreen").style.display = "none";
+      document.getElementById("labApp").style.display = "block";
+      renderAllLabViews();
+    }
+
+    function logoutLab() {
+      document.getElementById("labApp").style.display = "none";
+      document.getElementById("labLoginScreen").style.display = "flex";
+    }
+
+    function switchLabTab(tabId) {
+      var views = document.querySelectorAll(".lab-tab-view");
+      for (var i = 0; i < views.length; i++) {
+        views[i].style.display = "none";
+      }
+      var target = document.getElementById("ltab-" + tabId);
+      if (target) target.style.display = "block";
+
+      var btns = document.querySelectorAll(".tab-btn");
+      for (var j = 0; j < btns.length; j++) {
+        if (btns[j].getAttribute("data-ltab") === tabId) {
+          btns[j].classList.add("active");
+        } else {
+          btns[j].classList.remove("active");
+        }
+      }
+    }
+
+    function searchLabPatient() {
+      var db = window.EHRStore.load();
+      var q = document.getElementById("labSearchInput").value.trim();
+      if (!q) {
+        showToast("أدخل رقم هاتف المريض أو الكود الطبي");
+        return;
+      }
+
+      if (db.patients[q]) {
+        activeLabPhone = q;
+        document.getElementById("labKnownSelect").value = q;
+        renderAllLabViews();
+        showToast("تم فتح ملف المريض: " + db.patients[q].name);
+        return;
+      }
+
+      var keys = Object.keys(db.patients);
+      for (var i = 0; i < keys.length; i++) {
+        var phone = keys[i];
+        var p = db.patients[phone];
+        if (p.medicalId.toLowerCase() === q.toLowerCase()) {
+          activeLabPhone = phone;
+          document.getElementById("labKnownSelect").value = phone;
+          renderAllLabViews();
+          showToast("تم فتح ملف المريض: " + p.name);
+          return;
+        }
+        var pending = p.pendingLabRequests || [];
+        for (var j = 0; j < pending.length; j++) {
+          if (pending[j].id.toLowerCase() === q.toLowerCase()) {
+            activeLabPhone = phone;
+            document.getElementById("labKnownSelect").value = phone;
+            renderAllLabViews();
+            showToast("تم العثور على الطلب " + pending[j].id);
+            return;
+          }
+        }
+      }
+
+      showToast("لم يتم العثور على سجل مطابق لـ: " + q);
+    }
+
+    function submitPendingResult(reqId) {
+      var db = window.EHRStore.load();
+      var p = db.patients[activeLabPhone];
+      if (!p) return;
+      var list = p.pendingLabRequests || [];
+      var idx = list.findIndex(function (r) { return r.id === reqId; });
+      if (idx === -1) return;
+
+      var req = list[idx];
+      var valInput = document.getElementById("val_" + reqId);
+      var flagSelect = document.getElementById("flag_" + reqId);
+      var summary = (valInput ? valInput.value.trim() : "") || "تم إتمام الفحص والنتائج ضمن المعدلات الطبيعية";
+      var flag = flagSelect ? flagSelect.value : "طبيعية";
+
+      var resId = "RES-" + Math.floor(100 + Math.random() * 900);
+      var today = window.EHRStore.today();
+
+      p.results.unshift({
+        id: resId,
+        testName: req.testName,
+        lab: currentLabBranch,
+        specialist: currentSpecialist,
+        date: today,
+        flag: flag,
+        summary: summary
+      });
+
+      p.archive.unshift({
+        date: today,
+        type: "نتيجة تحليل",
+        title: "رفع نتيجة " + req.testName + " (" + resId + ")",
+        note: currentLabBranch + " — " + flag
+      });
+
+      list.splice(idx, 1);
+      window.EHRStore.save(db, true);
+      renderAllLabViews();
+      showToast("تم رفع النتيجة (" + resId + ") وإرسالها إلى السجل الموحد");
+    }
+
+    function createDirectLabResult() {
+      var db = window.EHRStore.load();
+      var p = window.EHRStore.getOrCreatePatient(db, activeLabPhone);
+      if (!p) return;
+
+      var testName = document.getElementById("newLabTestSelect").value;
+      var flag = document.getElementById("newLabFlagSelect").value;
+      var values = document.getElementById("newLabValuesInput").value.trim();
+
+      if (!values) {
+        showToast("من فضلك أدخل تفاصيل وقيم النتيجة أولاً");
+        return;
+      }
+
+      var resId = "RES-" + Math.floor(100 + Math.random() * 900);
+      var today = window.EHRStore.today();
+
+      p.results.unshift({
+        id: resId,
+        testName: testName,
+        lab: currentLabBranch,
+        specialist: currentSpecialist,
+        date: today,
+        flag: flag,
+        summary: values
+      });
+
+      p.archive.unshift({
+        date: today,
+        type: "نتيجة تحليل",
+        title: "إضافة نتيجة " + testName + " (" + resId + ")",
+        note: currentLabBranch + " — " + flag
+      });
+
+      window.EHRStore.save(db, true);
+      document.getElementById("newLabValuesInput").value = "";
+      switchLabTab("archive");
+      renderAllLabViews();
+      showToast("تم اعتماد التقرير (" + resId + ") في السجل الطبي للمريض");
+    }
+
+    function downloadLabPdf(resId) {
+      var db = window.EHRStore.load();
+      var p = db.patients[activeLabPhone];
+      if (!p) return;
+      var res = p.results.find(function (r) { return r.id === resId; });
+      if (!res) return;
+
+      var nl = String.fromCharCode(10);
+      var lines = [
+        "=========================================",
+        "تقرير نتيجة تحليل طبي — السجل الطبي الموحد",
+        "=========================================",
+        "المعمل: " + res.lab,
+        "أخصائي المختبر: " + (res.specialist || currentSpecialist),
+        "اسم المريض: " + p.name + " | الهاتف: " + activeLabPhone,
+        "الكود الطبي: " + p.medicalId + " | فصيلة الدم: " + p.bloodType,
+        "اسم التحليل: " + res.testName + " (" + res.id + ")",
+        "التاريخ: " + res.date,
+        "التقييم السريري: " + (res.flag || "طبيعية"),
+        "-----------------------------------------",
+        "النتيجة: " + res.summary
+      ];
+
+      var blob = new Blob(["\uFEFF" + lines.join(nl)], { type: "application/pdf;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "LabReport_" + res.id + ".pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل تقرير التحليل PDF");
+    }
+
+    function renderAllLabViews() {
+      var db = window.EHRStore.load();
+      var p = db.patients[activeLabPhone];
+      if (!p) return;
+
+      var pendingList = p.pendingLabRequests || [];
+
+      document.getElementById("labPatientBanner").innerHTML =
+        "<div class='item-header'>" +
+          "<div>" +
+            "<h3 style='font-size:1.1rem;'>" + p.name + " <span class='badge info'>" + p.medicalId + "</span></h3>" +
+            "<div class='item-meta'>رقم الهاتف: <strong>" + activeLabPhone + "</strong> • العمر: " + p.age + " سنة • فصيلة الدم: " + p.bloodType + "</div>" +
+          "</div>" +
+          "<span class='badge ok'>طلبات معلقة: " + pendingList.length + "</span>" +
+        "</div>";
+
+      document.getElementById("pendingLabRequestsList").innerHTML = pendingList.length
+        ? pendingList.map(function (req) {
+            return "<div class='card'>" +
+              "<div class='item-header'>" +
+                "<div><strong>" + req.testName + "</strong> <span class='badge info'>" + req.id + "</span>" +
+                "<div class='item-meta'>مطلوب بواسطة: " + req.requestedBy + " • " + req.date + "</div></div>" +
+                "<span class='badge warn'>" + req.status + "</span>" +
+              "</div>" +
+              "<div class='item-meta' style='margin-bottom:10px;'>ملاحظات الطلب: " + req.notes + "</div>" +
+              "<div class='grid-2'>" +
+                "<div class='field' style='margin-bottom:8px;'>" +
+                  "<label for='val_" + req.id + "'>إدخال قيم ونتيجة التحليل</label>" +
+                  "<input id='val_" + req.id + "' type='text' placeholder='مثال: الكرياتينين 0.95 mg/dL — اليوريا 28 mg/dL (طبيعي)' />" +
+                "</div>" +
+                "<div class='field' style='margin-bottom:8px;'>" +
+                  "<label for='flag_" + req.id + "'>حالة النتيجة</label>" +
+                  "<select id='flag_" + req.id + "'>" +
+                    "<option value='طبيعية'>طبيعية</option>" +
+                    "<option value='مرتفعة — تحتاج متابعة'>مرتفعة — تحتاج متابعة</option>" +
+                    "<option value='منخفضة — تحتاج متابعة'>منخفضة — تحتاج متابعة</option>" +
+                  "</select>" +
+                "</div>" +
+              "</div>" +
+              "<button type='button' class='btn sm' onclick=\"submitPendingResult('" + req.id + "')\">اعتماد النتيجة وإرسالها للسجل الموحد</button>" +
+            "</div>";
+          }).join("")
+        : "<div class='card'><span class='item-meta'>لا توجد طلبات تحاليل معلقة لهذا المريض حالياً</span></div>";
+
+      document.getElementById("completedLabResultsList").innerHTML = p.results.length
+        ? p.results.map(function (res) {
+            var flag = res.flag || "طبيعية";
+            var flagCls = flag === "طبيعية" ? "ok" : "danger";
+            return "<div class='card'>" +
+              "<div class='item-header'>" +
+                "<div><strong>" + res.testName + "</strong> <span class='badge info'>" + res.id + "</span>" +
+                "<div class='item-meta'>" + res.lab + (res.specialist ? " • أخصائي: " + res.specialist : "") + " • " + res.date + "</div></div>" +
+                "<span class='badge " + flagCls + "'>" + flag + "</span>" +
+              "</div>" +
+              "<div class='result-box'>" + res.summary + "</div>" +
+              "<button type='button' class='btn sm accent' onclick=\"downloadLabPdf('" + res.id + "')\">تحميل التقرير PDF</button>" +
+            "</div>";
+          }).join("")
+        : "<div class='card'><span class='item-meta'>لا توجد نتائج تحاليل مرفوعة لهذا المريض</span></div>";
+    }
+
+    if (window.EHRStore) {
+      window.EHRStore.subscribe(function () {
+        if (document.getElementById("labApp").style.display === "block") {
+          renderAllLabViews();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

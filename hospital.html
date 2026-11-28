@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة المستشفى — السجل الطبي الموحد</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --navy: #0f172a;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    .hosp-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #0f172a 0%, #0f766e 100%);
+    }
+
+    .hosp-login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+    }
+
+    .hosp-login-card h1 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .hosp-login-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header.hosp-header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hosp-title h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .hosp-title span {
+      font-size: 0.78rem;
+      color: #ccfbf1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn.full { width: 100%; }
+    .btn.accent { background: var(--accent); }
+    .btn.warn { background: #d97706; }
+    .btn.light { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn.sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+    .patient-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: var(--success-bg); color: var(--success); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.info { background: #e0f2fe; color: #0369a1; }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .detail-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      z-index: 999;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="hospLoginScreen" class="hosp-login" style="display: flex;">
+    <div class="hosp-login-card">
+      <h1>بوابة المستشفى والأقسام الداخلية</h1>
+      <p>إدارة الدخول والخروج، تسكين الغرف والأسرة، وتنسيق الطلبات مع الصيدلية والمعمل والأشعة</p>
+
+      <div class="field">
+        <label for="hospBranchSelect">اختر المستشفى / المركز الطبي</label>
+        <select id="hospBranchSelect">
+          <option value="مستشفى الحياة التخصصي">مستشفى الحياة التخصصي</option>
+          <option value="مستشفى النيل الدولي">مستشفى النيل الدولي</option>
+          <option value="مستشفى السلام الجامعي">مستشفى السلام الجامعي</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="hospOfficerInput">اسم الطبيب المناوب / مدير الاستقبال</label>
+        <input id="hospOfficerInput" type="text" value="د. وليد الشافعي" />
+      </div>
+
+      <div class="field">
+        <label for="hospStartPatientSelect">اختيار مريض للبدء (حسب الرقم)</label>
+        <select id="hospStartPatientSelect">
+          <option value="01001234567">أحمد علي — 01001234567 (MED-2026-1001)</option>
+          <option value="01122334455">سارة محمود — 01122334455 (MED-2026-1002)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn full" onclick="loginHospital()">دخول إلى بوابة المستشفى</button>
+    </div>
+  </section>
+
+  <div id="hospApp" style="display: none;">
+    <header class="hosp-header">
+      <div class="header-inner">
+        <div class="hosp-title">
+          <h2 id="hospHeaderBranch">مستشفى الحياة التخصصي</h2>
+          <span id="hospHeaderStaff">الطبيب المناوب: د. وليد الشافعي</span>
+        </div>
+        <div class="header-actions">
+          <a class="btn sm light" href="index.html">الرئيسية</a>
+          <button type="button" class="btn sm light" onclick="logoutHospital()">تغيير المستشفى</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="card">
+        <div class="section-title"><span>استدعاء ملف المريض برقم الهاتف أو الكود الطبي</span></div>
+        <div class="grid-3">
+          <div class="field" style="margin-bottom:0;">
+            <label for="hospSearchInput">رقم هاتف المريض أو الكود الطبي أو رقم الدخول</label>
+            <input id="hospSearchInput" type="text" value="01001234567" placeholder="مثال: 01001234567 أو ADM-201" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="hospKnownSelect">أو اختر من المرضى المسجلين</label>
+            <select id="hospKnownSelect" onchange="document.getElementById('hospSearchInput').value = this.value; searchHospPatient();">
+              <option value="01001234567">01001234567 — أحمد علي</option>
+              <option value="01122334455">01122334455 — سارة محمود</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn full" onclick="searchHospPatient()">فتح ملف المستشفى</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="hospPatientBanner" class="patient-banner"></div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-htab="admission" onclick="switchHospTab('admission')">الإقامة والغرف وتسجيل الدخول</button>
+        <button type="button" class="tab-btn" data-htab="orders" onclick="switchHospTab('orders')">التنسيق الداخلي (صيدلية / معمل / أشعة)</button>
+        <button type="button" class="tab-btn" data-htab="archive" onclick="switchHospTab('archive')">سجل الدخول والخروج والتقارير</button>
+      </div>
+
+      <section id="htab-admission" class="hosp-tab-view" style="display: block;">
+        <div class="card">
+          <div class="section-title"><span>تسجيل دخول مريض وتخصيص قسم وسرير</span></div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="admDeptSelect">القسم الطبي</label>
+              <select id="admDeptSelect">
+                <option value="قسم القلب والأوعية الدموية">قسم القلب والأوعية الدموية</option>
+                <option value="قسم الباطنة العامة">قسم الباطنة العامة</option>
+                <option value="قسم الطوارئ والملاحظة">قسم الطوارئ والملاحظة</option>
+                <option value="العناية المركزة (ICU)">العناية المركزة (ICU)</option>
+                <option value="الجراحة العامة">الجراحة العامة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="admRoomInput">رقم الغرفة / السرير</label>
+              <input id="admRoomInput" type="text" value="غرفة 304 — سرير B" />
+            </div>
+            <div class="field">
+              <label for="admDoctorInput">الطبيب الاستشاري المشرف</label>
+              <input id="admDoctorInput" type="text" value="د. خالد منصور" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="admReasonInput">سبب الدخول / التشخيص المبدئي</label>
+            <input id="admReasonInput" type="text" placeholder="مثال: متابعة ضغط الدم وعمل الفحوصات القلبية..." />
+          </div>
+
+          <button type="button" class="btn full" onclick="admitPatient()">تسجيل دخول المريض وتفعيل الإقامة</button>
+        </div>
+
+        <div class="section-title"><span>الإقامات النشطة حالياً بالمستشفى</span></div>
+        <div id="activeAdmissionsList"></div>
+      </section>
+
+      <section id="htab-orders" class="hosp-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title"><span>إرسال طلب داخلي مرتبط بملف المريض الموحد</span></div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="orderTargetSelect">الجهة المستقبلة للطلب</label>
+              <select id="orderTargetSelect">
+                <option value="صيدلية المستشفى الداخلية">صيدلية المستشفى الداخلية</option>
+                <option value="معمل التحاليل الطبي">معمل التحاليل الطبي</option>
+                <option value="قسم الأشعة والتصوير">قسم الأشعة والتصوير</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="orderPrioritySelect">درجة الأولوية</label>
+              <select id="orderPrioritySelect">
+                <option value="عادي">عادي (Routine)</option>
+                <option value="عاجل">عاجل (STAT / Urgent)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="orderDetailsInput">تفاصيل الدواء / التحليل / الأشعة المطلوبة</label>
+            <input id="orderDetailsInput" type="text" placeholder="مثال: صورة دم كاملة CBC + إنزيمات القلب + صرف محاليل..." />
+          </div>
+
+          <button type="button" class="btn full" onclick="sendInternalOrder()">إرسال الطلب وتحديث سجل المريض</button>
+        </div>
+
+        <div class="section-title"><span>الطلبات الداخلية المسجلة للمريض</span></div>
+        <div id="internalOrdersList"></div>
+      </section>
+
+      <section id="htab-archive" class="hosp-tab-view" style="display: none;">
+        <div class="section-title"><span>سجل الحالات السابقة وملخصات الخروج</span></div>
+        <div id="dischargeHistoryList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="ehr-store.js"></script>
+  <script>
+    var currentHospital = "مستشفى الحياة التخصصي";
+    var currentOfficer = "د. وليد الشافعي";
+    var activeHospPhone = "01001234567";
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(function () { el.style.display = "none"; }, 2700);
+    }
+
+    function loginHospital() {
+      currentHospital = document.getElementById("hospBranchSelect").value;
+      currentOfficer = document.getElementById("hospOfficerInput").value.trim() || "د. وليد الشافعي";
+      activeHospPhone = document.getElementById("hospStartPatientSelect").value;
+
+      document.getElementById("hospHeaderBranch").textContent = currentHospital;
+      document.getElementById("hospHeaderStaff").textContent = "الطبيب المناوب: " + currentOfficer;
+      document.getElementById("hospSearchInput").value = activeHospPhone;
+      document.getElementById("hospKnownSelect").value = activeHospPhone;
+
+      document.getElementById("hospLoginScreen").style.display = "none";
+      document.getElementById("hospApp").style.display = "block";
+      renderAllHospitalViews();
+    }
+
+    function logoutHospital() {
+      document.getElementById("hospApp").style.display = "none";
+      document.getElementById("hospLoginScreen").style.display = "flex";
+    }
+
+    function switchHospTab(tabId) {
+      var views = document.querySelectorAll(".hosp-tab-view");
+      for (var i = 0; i < views.length; i++) {
+        views[i].style.display = "none";
+      }
+      var target = document.getElementById("htab-" + tabId);
+      if (target) target.style.display = "block";
+
+      var btns = document.querySelectorAll(".tab-btn");
+      for (var j = 0; j < btns.length; j++) {
+        if (btns[j].getAttribute("data-htab") === tabId) {
+          btns[j].classList.add("active");
+        } else {
+          btns[j].classList.remove("active");
+        }
+      }
+    }
+
+    function searchHospPatient() {
+      var db = window.EHRStore.load();
+      var q = document.getElementById("hospSearchInput").value.trim();
+      if (!q) {
+        showToast("أدخل رقم هاتف المريض أو الكود الطبي");
+        return;
+      }
+
+      if (db.patients[q]) {
+        activeHospPhone = q;
+        document.getElementById("hospKnownSelect").value = q;
+        renderAllHospitalViews();
+        showToast("تم فتح ملف المريض: " + db.patients[q].name);
+        return;
+      }
+
+      var keys = Object.keys(db.patients);
+      for (var i = 0; i < keys.length; i++) {
+        var phone = keys[i];
+        var p = db.patients[phone];
+        if (p.medicalId.toLowerCase() === q.toLowerCase()) {
+          activeHospPhone = phone;
+          document.getElementById("hospKnownSelect").value = phone;
+          renderAllHospitalViews();
+          showToast("تم فتح ملف المريض: " + p.name);
+          return;
+        }
+        for (var j = 0; j < p.activeAdmissions.length; j++) {
+          if (p.activeAdmissions[j].id.toLowerCase() === q.toLowerCase()) {
+            activeHospPhone = phone;
+            document.getElementById("hospKnownSelect").value = phone;
+            renderAllHospitalViews();
+            showToast("تم العثور على سجل الدخول " + p.activeAdmissions[j].id);
+            return;
+          }
+        }
+      }
+
+      showToast("لم يتم العثور على سجل مطابق لـ: " + q);
+    }
+
+    function admitPatient() {
+      var db = window.EHRStore.load();
+      var p = window.EHRStore.getOrCreatePatient(db, activeHospPhone);
+      if (!p) return;
+
+      var dept = document.getElementById("admDeptSelect").value;
+      var room = document.getElementById("admRoomInput").value.trim() || "غرفة 101 — سرير A";
+      var doctor = document.getElementById("admDoctorInput").value.trim() || "د. خالد منصور";
+      var reason = document.getElementById("admReasonInput").value.trim() || "فحص ومتابعة طبية داخلية";
+
+      var admId = "ADM-" + Math.floor(200 + Math.random() * 700);
+      var today = window.EHRStore.today();
+
+      p.activeAdmissions.unshift({
+        id: admId,
+        hospital: currentHospital,
+        dept: dept,
+        room: room,
+        doctor: doctor,
+        admitDate: today,
+        status: "نشط — مقيم بالقسم",
+        reason: reason
+      });
+
+      p.archive.unshift({
+        date: today,
+        type: "دخول مستشفى",
+        title: "تسجيل دخول في " + dept + " (" + admId + ")",
+        note: currentHospital + " — " + room + " — " + reason
+      });
+
+      window.EHRStore.save(db, true);
+      document.getElementById("admReasonInput").value = "";
+      renderAllHospitalViews();
+      showToast("تم تسجيل دخول المريض (" + admId + ") وتخصيص " + room);
+    }
+
+    function dischargePatient(admId) {
+      var db = window.EHRStore.load();
+      var p = db.patients[activeHospPhone];
+      if (!p) return;
+      var idx = p.activeAdmissions.findIndex(function (a) { return a.id === admId; });
+      if (idx === -1) return;
+
+      var adm = p.activeAdmissions[idx];
+      var disId = "DIS-" + Math.floor(100 + Math.random() * 800);
+      var today = window.EHRStore.today();
+
+      p.dischargeRecords.unshift({
+        id: disId,
+        hospital: adm.hospital,
+        dept: adm.dept,
+        admitDate: adm.admitDate,
+        dischargeDate: today,
+        doctor: adm.doctor,
+        summary: "تم الخروج بحالة مستقرة بعد إتمام الرعاية الطبية لـ: " + adm.reason
+      });
+
+      p.archive.unshift({
+        date: today,
+        type: "خروج مستشفى",
+        title: "إصدار ملخص خروج " + disId + " من " + adm.dept,
+        note: adm.hospital + " — إشراف: " + adm.doctor
+      });
+
+      p.activeAdmissions.splice(idx, 1);
+      window.EHRStore.save(db, true);
+      renderAllHospitalViews();
+      showToast("تم تسجيل خروج المريض وإصدار ملخص الخروج (" + disId + ")");
+    }
+
+    function sendInternalOrder() {
+      var db = window.EHRStore.load();
+      var p = window.EHRStore.getOrCreatePatient(db, activeHospPhone);
+      if (!p) return;
+
+      var target = document.getElementById("orderTargetSelect").value;
+      var priority = document.getElementById("orderPrioritySelect").value;
+      var details = document.getElementById("orderDetailsInput").value.trim();
+
+      if (!details) {
+        showToast("من فضلك اكتب تفاصيل الطلب الداخلي أولاً");
+        return;
+      }
+
+      var ordId = "ORD-" + Math.floor(800 + Math.random() * 199);
+      var today = window.EHRStore.today();
+
+      p.internalOrders.unshift({
+        id: ordId,
+        target: target,
+        priority: priority,
+        details: details,
+        date: today + " 16:00",
+        status: "قيد التنفيذ"
+      });
+
+      if (target.indexOf("معمل") !== -1) {
+        p.pendingLabRequests.unshift({
+          id: "REQ-" + Math.floor(100 + Math.random() * 900),
+          testName: details,
+          requestedBy: currentHospital + " — " + currentOfficer,
+          date: today,
+          status: "بانتظار النتيجة",
+          notes: "أولوية: " + priority
+        });
+      } else if (target.indexOf("أشعة") !== -1) {
+        p.pendingScans.unshift({
+          id: "RAD-" + Math.floor(100 + Math.random() * 900),
+          modality: details,
+          requestedBy: currentHospital + " — " + currentOfficer,
+          date: today,
+          status: "بانتظار التقرير",
+          notes: "أولوية: " + priority
+        });
+      }
+
+      p.archive.unshift({
+        date: today,
+        type: "طلب داخلي",
+        title: "إرسال طلب (" + ordId + ") إلى " + target,
+        note: details + " (" + priority + ")"
+      });
+
+      window.EHRStore.save(db, true);
+      document.getElementById("orderDetailsInput").value = "";
+      renderAllHospitalViews();
+      showToast("تم إرسال الطلب (" + ordId + ") وتحديث السجل المشترك");
+    }
+
+    function downloadDischargePdf(disId) {
+      var db = window.EHRStore.load();
+      var p = db.patients[activeHospPhone];
+      if (!p) return;
+      var item = p.dischargeRecords.find(function (d) { return d.id === disId; });
+      if (!item) return;
+
+      var nl = String.fromCharCode(10);
+      var lines = [
+        "=========================================",
+        "ملخص خروج مريض — السجل الطبي الموحد",
+        "=========================================",
+        "المستشفى: " + item.hospital,
+        "القسم: " + item.dept,
+        "الطبيب المشرف: " + item.doctor,
+        "المريض: " + p.name + " | الهاتف: " + activeHospPhone,
+        "الكود الطبي: " + p.medicalId + " | فصيلة الدم: " + p.bloodType,
+        "تاريخ الدخول: " + item.admitDate + " | تاريخ الخروج: " + item.dischargeDate,
+        "رقم الملخص: " + item.id,
+        "-----------------------------------------",
+        "التقرير والتوصيات: " + item.summary
+      ];
+
+      var blob = new Blob(["\uFEFF" + lines.join(nl)], { type: "application/pdf;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "DischargeSummary_" + item.id + ".pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل ملخص الخروج PDF");
+    }
+
+    function renderAllHospitalViews() {
+      var db = window.EHRStore.load();
+      var p = db.patients[activeHospPhone];
+      if (!p) return;
+
+      var allergyTag = p.allergies && p.allergies !== "لا يوجد"
+        ? "<span class='badge danger'>تحذير حساسية: " + p.allergies + "</span>"
+        : "<span class='badge ok'>لا توجد حساسيات مسجلة</span>";
+
+      document.getElementById("hospPatientBanner").innerHTML =
+        "<div class='item-header'>" +
+          "<div>" +
+            "<h3 style='font-size:1.1rem;'>" + p.name + " <span class='badge info'>" + p.medicalId + "</span></h3>" +
+            "<div class='item-meta'>رقم الهاتف: <strong>" + activeHospPhone + "</strong> • العمر: " + p.age + " سنة • فصيلة الدم: " + p.bloodType + "</div>" +
+          "</div>" +
+          allergyTag +
+        "</div>";
+
+      document.getElementById("activeAdmissionsList").innerHTML = p.activeAdmissions.length
+        ? p.activeAdmissions.map(function (adm) {
+            return "<div class='card'>" +
+              "<div class='item-header'>" +
+                "<div><strong>" + adm.dept + " — " + adm.room + "</strong> <span class='badge info'>" + adm.id + "</span>" +
+                "<div class='item-meta'>" + adm.hospital + " • إشراف: " + adm.doctor + " • تاريخ الدخول: " + adm.admitDate + "</div></div>" +
+                "<span class='badge ok'>" + adm.status + "</span>" +
+              "</div>" +
+              "<div class='detail-box'>سبب الدخول: " + adm.reason + "</div>" +
+              "<button type='button' class='btn sm warn' onclick=\"dischargePatient('" + adm.id + "')\">تسجيل خروج المريض وإصدار ملخص الخروج</button>" +
+            "</div>";
+          }).join("")
+        : "<div class='card'><span class='item-meta'>لا توجد إقامة داخلية نشطة لهذا المريض حالياً</span></div>";
+
+      document.getElementById("internalOrdersList").innerHTML = p.internalOrders.length
+        ? p.internalOrders.map(function (ord) {
+            var prioCls = ord.priority === "عاجل" ? "danger" : "info";
+            return "<div class='card'>" +
+              "<div class='item-header'>" +
+                "<div><strong>" + ord.target + "</strong> <span class='badge " + prioCls + "'>" + ord.priority + "</span>" +
+                "<div class='item-meta'>رقم الطلب: " + ord.id + " • " + ord.date + "</div></div>" +
+                "<span class='badge ok'>" + ord.status + "</span>" +
+              "</div>" +
+              "<div class='detail-box'>" + ord.details + "</div>" +
+            "</div>";
+          }).join("")
+        : "<div class='card'><span class='item-meta'>لا توجد طلبات داخلية مسجلة لهذا المريض</span></div>";
+
+      document.getElementById("dischargeHistoryList").innerHTML = p.dischargeRecords.length
+        ? p.dischargeRecords.map(function (dis) {
+            return "<div class='card'>" +
+              "<div class='item-header'>" +
+                "<div><strong>" + dis.dept + " (" + dis.id + ")</strong>" +
+                "<div class='item-meta'>" + dis.hospital + " • إشراف: " + dis.doctor + " • من " + dis.admitDate + " إلى " + dis.dischargeDate + "</div></div>" +
+                "<span class='badge info'>تم الخروج</span>" +
+              "</div>" +
+              "<div class='detail-box'>" + dis.summary + "</div>" +
+              "<button type='button' class='btn sm accent' onclick=\"downloadDischargePdf('" + dis.id + "')\">تحميل ملخص الخروج PDF</button>" +
+            "</div>";
+          }).join("")
+        : "<div class='card'><span class='item-meta'>لا توجد سجلات خروج سابقة لهذا المريض</span></div>";
+    }
+
+    if (window.EHRStore) {
+      window.EHRStore.subscribe(function () {
+        if (document.getElementById("hospApp").style.display === "block") {
+          renderAllHospitalViews();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

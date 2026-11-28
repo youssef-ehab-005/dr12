@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الصيدلية — السجل الطبي الموحد</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --navy: #0f172a;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    .pharm-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #0f172a 0%, #0f766e 100%);
+    }
+
+    .pharm-login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+    }
+
+    .pharm-login-card h1 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .pharm-login-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header.pharm-header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pharm-title h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .pharm-title span {
+      font-size: 0.78rem;
+      color: #ccfbf1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn.full { width: 100%; }
+    .btn.accent { background: var(--accent); }
+    .btn.warn { background: #d97706; }
+    .btn.light { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn.sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+    .btn.outline { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #99f6e4; }
+
+    .patient-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: var(--success-bg); color: var(--success); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.info { background: #e0f2fe; color: #0369a1; }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .med-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    table.inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.inv-table th, table.inv-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    table.inv-table th {
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      z-index: 999;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="pharmLoginScreen" class="pharm-login" style="display: flex;">
+    <div class="pharm-login-card">
+      <h1>بوابة الصيدلية</h1>
+      <p>استقبال الروشتات الإلكترونية برقم المريض، الصرف الفوري، وإدارة مخزون الصيدلية</p>
+
+      <div class="field">
+        <label for="pharmBranchSelect">اختر الصيدلية / الفرع</label>
+        <select id="pharmBranchSelect">
+          <option value="صيدلية الشفاء المركزية">صيدلية الشفاء المركزية</option>
+          <option value="صيدلية النيل">صيدلية النيل</option>
+          <option value="صيدلية السلام">صيدلية السلام</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="pharmacistNameInput">اسم الصيدلي المناوب</label>
+        <input id="pharmacistNameInput" type="text" value="د. طارق عبد الله" />
+      </div>
+
+      <div class="field">
+        <label for="pharmStartPatientSelect">اختيار مريض للبدء (حسب الرقم)</label>
+        <select id="pharmStartPatientSelect">
+          <option value="01001234567">أحمد علي — 01001234567 (MED-2026-1001)</option>
+          <option value="01122334455">سارة محمود — 01122334455 (MED-2026-1002)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn full" onclick="loginPharmacy()">دخول إلى بوابة الصيدلية</button>
+    </div>
+  </section>
+
+  <div id="pharmApp" style="display: none;">
+    <header class="pharm-header">
+      <div class="header-inner">
+        <div class="pharm-title">
+          <h2 id="pharmHeaderBranch">صيدلية الشفاء المركزية</h2>
+          <span id="pharmHeaderStaff">الصيدلي: د. طارق عبد الله</span>
+        </div>
+        <div class="header-actions">
+          <a class="btn sm light" href="index.html">الرئيسية</a>
+          <button type="button" class="btn sm light" onclick="logoutPharmacy()">تغيير الصيدلية</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="card">
+        <div class="section-title"><span>استدعاء ملف المريض أو الروشتة برقم الهاتف / الكود</span></div>
+        <div class="grid-3">
+          <div class="field" style="margin-bottom:0;">
+            <label for="pharmSearchInput">رقم هاتف المريض أو الكود الطبي أو رقم الروشتة</label>
+            <input id="pharmSearchInput" type="text" value="01001234567" placeholder="مثال: 01001234567 أو RX-9001" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="pharmKnownSelect">أو اختر من المرضى المسجلين</label>
+            <select id="pharmKnownSelect" onchange="document.getElementById('pharmSearchInput').value = this.value; searchPatientRx();">
+              <option value="01001234567">01001234567 — أحمد علي</option>
+              <option value="01122334455">01122334455 — سارة محمود</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn full" onclick="searchPatientRx()">بحث وعرض الروشتات</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pharmPatientBanner" class="patient-banner"></div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-ptab="dispense" onclick="switchPharmTab('dispense')">الروشتات وصرف الأدوية</button>
+        <button type="button" class="tab-btn" data-ptab="inventory" onclick="switchPharmTab('inventory')">إدارة المخزون وإضافة منتج جديد</button>
+        <button type="button" class="tab-btn" data-ptab="log" onclick="switchPharmTab('log')">سجل عمليات الصرف</button>
+      </div>
+
+      <section id="ptab-dispense" class="pharm-tab-view" style="display: block;">
+        <div class="section-title"><span>الروشتات الإلكترونية المرتبطة بالمريض</span></div>
+        <div id="pharmRxList"></div>
+      </section>
+
+      <section id="ptab-inventory" class="pharm-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title"><span>إضافة منتج / دواء جديد إلى مخزون الصيدلية</span></div>
+          <div class="grid-4">
+            <div class="field" style="margin-bottom:0;">
+              <label for="newProdNameInput">اسم المنتج / الدواء والتركيز</label>
+              <input id="newProdNameInput" type="text" placeholder="مثال: أوجمنتين 1 جم (Augmentin)" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="newProdCategorySelect">التصنيف</label>
+              <select id="newProdCategorySelect">
+                <option value="أدوية وصفية">أدوية وصفية</option>
+                <option value="مضاد حيوي">مضاد حيوي</option>
+                <option value="فيتامينات ومكملات">فيتامينات ومكملات</option>
+                <option value="مستلزمات طبية">مستلزمات طبية</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="newProdQtyInput">الكمية الافتتاحية (عبوة)</label>
+              <input id="newProdQtyInput" type="number" min="0" value="20" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="newProdPriceInput">السعر (ج.م)</label>
+              <input id="newProdPriceInput" type="number" min="0" value="85" />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn full" onclick="addNewProductToInventory()">+ إضافة المنتج إلى مخزون الفرع</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>جدول مخزون الصيدلية والتحديث اللحظي</span></div>
+          <div style="overflow-x:auto;">
+            <table class="inv-table">
+              <thead>
+                <tr>
+                  <th>اسم المنتج / الدواء</th>
+                  <th>التصنيف</th>
+                  <th>السعر</th>
+                  <th>الرصيد الحالي</th>
+                  <th>حالة التوفر للطبيب</th>
+                  <th>تحديث الرصيد</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="ptab-log" class="pharm-tab-view" style="display: none;">
+        <div class="card">
+          <div class="section-title"><span>أرشيف عمليات الصرف المنفذة في هذه الصيدلية</span></div>
+          <div id="dispenseLogList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="ehr-store.js"></script>
+  <script>
+    var currentBranch = "صيدلية الشفاء المركزية";
+    var currentPharmacist = "د. طارق عبد الله";
+    var activePatientPhone = "01001234567";
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(function () { el.style.display = "none"; }, 2700);
+    }
+
+    function loginPharmacy() {
+      currentBranch = document.getElementById("pharmBranchSelect").value;
+      currentPharmacist = document.getElementById("pharmacistNameInput").value.trim() || "د. طارق عبد الله";
+      activePatientPhone = document.getElementById("pharmStartPatientSelect").value;
+
+      document.getElementById("pharmHeaderBranch").textContent = currentBranch;
+      document.getElementById("pharmHeaderStaff").textContent = "الصيدلي المناوب: " + currentPharmacist;
+      document.getElementById("pharmSearchInput").value = activePatientPhone;
+      document.getElementById("pharmKnownSelect").value = activePatientPhone;
+
+      document.getElementById("pharmLoginScreen").style.display = "none";
+      document.getElementById("pharmApp").style.display = "block";
+      renderAllPharmacy();
+    }
+
+    function logoutPharmacy() {
+      document.getElementById("pharmApp").style.display = "none";
+      document.getElementById("pharmLoginScreen").style.display = "flex";
+    }
+
+    function switchPharmTab(tabId) {
+      var views = document.querySelectorAll(".pharm-tab-view");
+      for (var i = 0; i < views.length; i++) {
+        views[i].style.display = "none";
+      }
+      var target = document.getElementById("ptab-" + tabId);
+      if (target) target.style.display = "block";
+
+      var btns = document.querySelectorAll(".tab-btn");
+      for (var j = 0; j < btns.length; j++) {
+        if (btns[j].getAttribute("data-ptab") === tabId) {
+          btns[j].classList.add("active");
+        } else {
+          btns[j].classList.remove("active");
+        }
+      }
+    }
+
+    function searchPatientRx() {
+      var db = window.EHRStore.load();
+      var q = document.getElementById("pharmSearchInput").value.trim();
+      if (!q) {
+        showToast("أدخل رقم هاتف المريض أو الكود الطبي أو رقم الروشتة");
+        return;
+      }
+
+      if (db.patients[q]) {
+        activePatientPhone = q;
+        document.getElementById("pharmKnownSelect").value = q;
+        renderAllPharmacy();
+        showToast("تم فتح روشتات المريض: " + db.patients[q].name);
+        return;
+      }
+
+      var keys = Object.keys(db.patients);
+      for (var i = 0; i < keys.length; i++) {
+        var phone = keys[i];
+        var p = db.patients[phone];
+        if (p.medicalId.toLowerCase() === q.toLowerCase()) {
+          activePatientPhone = phone;
+          document.getElementById("pharmKnownSelect").value = phone;
+          renderAllPharmacy();
+          showToast("تم فتح ملف المريض: " + p.name);
+          return;
+        }
+        for (var j = 0; j < p.prescriptions.length; j++) {
+          if (p.prescriptions[j].id.toLowerCase() === q.toLowerCase()) {
+            activePatientPhone = phone;
+            document.getElementById("pharmKnownSelect").value = phone;
+            renderAllPharmacy();
+            showToast("تم العثور على الروشتة " + p.prescriptions[j].id + " للمريض " + p.name);
+            return;
+          }
+        }
+      }
+
+      showToast("لم يتم العثور على سجل مطابق لـ: " + q);
+    }
+
+    function getStockItem(db, medName) {
+      var inv = db.branchInventories[currentBranch] || {};
+      return inv[medName] || { qty: 0, category: "أدوية وصفية", price: 0 };
+    }
+
+    function addNewProductToInventory() {
+      var db = window.EHRStore.load();
+      var name = document.getElementById("newProdNameInput").value.trim();
+      var category = document.getElementById("newProdCategorySelect").value;
+      var qty = parseInt(document.getElementById("newProdQtyInput").value, 10);
+      var price = parseFloat(document.getElementById("newProdPriceInput").value);
+
+      if (!name) {
+        showToast("من فضلك أدخل اسم المنتج أو الدواء الجديد");
+        return;
+      }
+      if (isNaN(qty) || qty < 0) qty = 0;
+      if (isNaN(price) || price < 0) price = 0;
+
+      if (!db.branchInventories[currentBranch]) {
+        db.branchInventories[currentBranch] = {};
+      }
+
+      if (db.branchInventories[currentBranch][name]) {
+        db.branchInventories[currentBranch][name].qty += qty;
+        db.branchInventories[currentBranch][name].category = category;
+        if (price > 0) db.branchInventories[currentBranch][name].price = price;
+        window.EHRStore.save(db, true);
+        showToast("المنتج موجود مسبقاً — تمت إضافة " + qty + " عبوة إلى رصيده");
+      } else {
+        db.branchInventories[currentBranch][name] = { qty: qty, category: category, price: price };
+        window.EHRStore.save(db, true);
+        showToast("تمت إضافة المنتج الجديد (" + name + ") إلى مخزون " + currentBranch);
+      }
+
+      document.getElementById("newProdNameInput").value = "";
+      document.getElementById("newProdQtyInput").value = "20";
+      renderAllPharmacy();
+    }
+
+    function dispenseSingleMed(rxId, medIdx) {
+      var db = window.EHRStore.load();
+      var p = db.patients[activePatientPhone];
+      if (!p) return;
+      var rx = p.prescriptions.find(function (r) { return r.id === rxId; });
+      if (!rx || !rx.meds[medIdx]) return;
+      var med = rx.meds[medIdx];
+      if (med.dispensed) return;
+
+      var item = getStockItem(db, med.name);
+      if (item.qty <= 0) {
+        showToast("هذا الدواء غير متوفر حالياً في " + currentBranch);
+        return;
+      }
+
+      db.branchInventories[currentBranch][med.name].qty = item.qty - 1;
+      med.dispensed = true;
+
+      var allDone = rx.meds.every(function (m) { return m.dispensed; });
+      rx.status = allDone ? "تم الصرف" : "صرف جزئي";
+
+      p.archive.unshift({
+        date: window.EHRStore.today(),
+        type: "صرف دواء",
+        title: "صرف " + med.name + " (" + rx.id + ")",
+        note: "بواسطة " + currentBranch + " — الحالة: " + rx.status
+      });
+
+      db.dispenseHistory.unshift({
+        time: window.EHRStore.today() + " 15:56",
+        rxId: rx.id,
+        patient: p.name + " (" + activePatientPhone + ")",
+        branch: currentBranch,
+        pharmacist: currentPharmacist,
+        note: (allDone ? "اكتمال الصرف — " : "صرف جزئي — ") + med.name
+      });
+
+      window.EHRStore.save(db, true);
+      renderAllPharmacy();
+      showToast("تم صرف: " + med.name + " وتحديث السجل المشترك");
+    }
+
+    function dispenseWholeRx(rxId) {
+      var db = window.EHRStore.load();
+      var p = db.patients[activePatientPhone];
+      if (!p) return;
+      var rx = p.prescriptions.find(function (r) { return r.id === rxId; });
+      if (!rx) return;
+
+      var dispensedAny = false;
+      for (var i = 0; i < rx.meds.length; i++) {
+        var m = rx.meds[i];
+        if (!m.dispensed) {
+          var item = getStockItem(db, m.name);
+          if (item.qty > 0) {
+            db.branchInventories[currentBranch][m.name].qty = item.qty - 1;
+            m.dispensed = true;
+            dispensedAny = true;
+          }
+        }
+      }
+
+      if (!dispensedAny) {
+        showToast("الأدوية المتبقية غير متوفرة في مخزون " + currentBranch);
+        return;
+      }
+
+      var allDone = rx.meds.every(function (m) { return m.dispensed; });
+      rx.status = allDone ? "تم الصرف" : "صرف جزئي";
+
+      p.archive.unshift({
+        date: window.EHRStore.today(),
+        type: "صرف روشتة",
+        title: rx.status + " للروشتة " + rx.id,
+        note: "تم التنفيذ عبر " + currentBranch
+      });
+
+      db.dispenseHistory.unshift({
+        time: window.EHRStore.today() + " 15:56",
+        rxId: rx.id,
+        patient: p.name + " (" + activePatientPhone + ")",
+        branch: currentBranch,
+        pharmacist: currentPharmacist,
+        note: allDone ? "تم صرف الروشتة بالكامل" : "تم صرف الأدوية المتوفرة (صرف جزئي)"
+      });
+
+      window.EHRStore.save(db, true);
+      renderAllPharmacy();
+      showToast(allDone ? "تم صرف الروشتة بالكامل وتحديث السجل" : "تم صرف المتوفر (صرف جزئي)");
+    }
+
+    function downloadReceiptPdf(rxId) {
+      var db = window.EHRStore.load();
+      var p = db.patients[activePatientPhone];
+      if (!p) return;
+      var rx = p.prescriptions.find(function (r) { return r.id === rxId; });
+      if (!rx) return;
+
+      var nl = String.fromCharCode(10);
+      var lines = [
+        "=========================================",
+        "إيصال صرف روشتة إلكترونية — السجل الطبي الموحد",
+        "=========================================",
+        "الصيدلية: " + currentBranch,
+        "الصيدلي المناوب: " + currentPharmacist,
+        "المريض: " + p.name + " | الهاتف: " + activePatientPhone,
+        "الكود الطبي: " + p.medicalId,
+        "رقم الروشتة: " + rx.id + " | الطبيب: " + rx.doctor,
+        "حالة الصرف: " + rx.status,
+        "-----------------------------------------"
+      ].concat(rx.meds.map(function (m, i) {
+        return (i + 1) + "- " + m.name + " (" + m.dose + ") — " + (m.dispensed ? "تم الصرف" : "لم يُصرف");
+      }));
+
+      var blob = new Blob(["\uFEFF" + lines.join(nl)], { type: "application/pdf;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "PharmacyReceipt_" + rx.id + ".pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل إيصال الصرف PDF");
+    }
+
+    function updateInventoryQty(medName, delta) {
+      var db = window.EHRStore.load();
+      var item = getStockItem(db, medName);
+      var next = Math.max(0, item.qty + delta);
+      db.branchInventories[currentBranch][medName].qty = next;
+      window.EHRStore.save(db, true);
+      renderAllPharmacy();
+      showToast("تم تحديث رصيد " + medName + " إلى " + next + " عبوة");
+    }
+
+    function renderAllPharmacy() {
+      var db = window.EHRStore.load();
+      var p = db.patients[activePatientPhone];
+      if (!p) return;
+
+      var allergyTag = p.allergies && p.allergies !== "لا يوجد"
+        ? "<span class='badge danger'>تحذير حساسية: " + p.allergies + "</span>"
+        : "<span class='badge ok'>لا توجد حساسيات دوائية</span>";
+
+      document.getElementById("pharmPatientBanner").innerHTML =
+        "<div class='item-header'>" +
+          "<div>" +
+            "<h3 style='font-size:1.1rem;'>" + p.name + " <span class='badge info'>" + p.medicalId + "</span></h3>" +
+            "<div class='item-meta'>هاتف المريض: <strong>" + activePatientPhone + "</strong> • فصيلة الدم: " + p.bloodType + "</div>" +
+          "</div>" +
+          allergyTag +
+        "</div>";
+
+      document.getElementById("pharmRxList").innerHTML = p.prescriptions.length
+        ? p.prescriptions.map(function (rx) {
+            var statusCls = rx.status === "تم الصرف" ? "ok" : (rx.status === "صرف جزئي" ? "info" : "warn");
+            var medsHtml = rx.meds.map(function (m, idx) {
+              var stock = getStockItem(db, m.name).qty;
+              var stockBadge = stock > 5
+                ? "<span class='badge ok'>متوفر (" + stock + ")</span>"
+                : (stock > 0 ? "<span class='badge warn'>كمية محدودة (" + stock + ")</span>" : "<span class='badge danger'>غير متوفر (0)</span>");
+
+              var actionBtn = m.dispensed
+                ? "<span class='badge ok'>تم الصرف</span>"
+                : (stock > 0
+                    ? "<button type='button' class='btn sm outline' onclick=\"dispenseSingleMed('" + rx.id + "', " + idx + ")\">صرف الصنف</button>"
+                    : "<span class='item-meta'>يُصرف من فرع آخر</span>");
+
+              return "<div class='med-row'>" +
+                "<div><strong>" + m.name + "</strong><div class='item-meta'>" + m.dose + "</div></div>" +
+                "<div style='display:flex;align-items:center;gap:8px;'>" + stockBadge + actionBtn + "</div>" +
+              "</div>";
+            }).join("");
+
+            var dispAllBtn = rx.status !== "تم الصرف"
+              ? "<button type='button' class='btn sm' onclick=\"dispenseWholeRx('" + rx.id + "')\">تأكيد صرف المتوفر بالكامل</button>"
+              : "";
+
+            return "<div class='card'>" +
+              "<div class='item-header'>" +
+                "<div><strong>روشتة " + rx.id + " — " + rx.diagnosis + "</strong><div class='item-meta'>" + rx.doctor + " • " + rx.clinic + " • " + rx.date + "</div></div>" +
+                "<span class='badge " + statusCls + "'>" + rx.status + "</span>" +
+              "</div>" +
+              medsHtml +
+              "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;'>" +
+                dispAllBtn +
+                "<button type='button' class='btn sm accent' onclick=\"downloadReceiptPdf('" + rx.id + "')\">تحميل إيصال الصرف PDF</button>" +
+              "</div>" +
+            "</div>";
+          }).join("")
+        : "<div class='card'><span class='item-meta'>لا توجد روشتات مسجلة لهذا المريض</span></div>";
+
+      var inv = db.branchInventories[currentBranch] || {};
+      var medNames = Object.keys(inv);
+      document.getElementById("inventoryTableBody").innerHTML = medNames.map(function (name) {
+        var item = inv[name];
+        var q = item.qty;
+        var badge = q > 5
+          ? "<span class='badge ok'>متوفر</span>"
+          : (q > 0 ? "<span class='badge warn'>كمية محدودة</span>" : "<span class='badge danger'>غير متوفر</span>");
+        return "<tr>" +
+          "<td><strong>" + name + "</strong></td>" +
+          "<td><span class='badge info'>" + item.category + "</span></td>" +
+          "<td>" + item.price + " ج.م</td>" +
+          "<td><strong>" + q + "</strong> عبوة</td>" +
+          "<td>" + badge + "</td>" +
+          "<td>" +
+            "<button type='button' class='btn sm outline' onclick=\"updateInventoryQty('" + name.replace(/'/g, "\\'") + "', 5)\">+5</button> " +
+            "<button type='button' class='btn sm warn' onclick=\"updateInventoryQty('" + name.replace(/'/g, "\\'") + "', -1)\">-1</button>" +
+          "</td>" +
+        "</tr>";
+      }).join("");
+
+      document.getElementById("dispenseLogList").innerHTML = db.dispenseHistory.map(function (item) {
+        return "<div class='med-row'>" +
+          "<div><strong>" + item.rxId + " — " + item.patient + "</strong><div class='item-meta'>" + item.branch + " • " + item.pharmacist + " • " + item.time + "</div></div>" +
+          "<span class='badge ok'>" + item.note + "</span>" +
+        "</div>";
+      }).join("");
+    }
+
+    if (window.EHRStore) {
+      window.EHRStore.subscribe(function () {
+        if (document.getElementById("pharmApp").style.display === "block") {
+          renderAllPharmacy();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
